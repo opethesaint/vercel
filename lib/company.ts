@@ -1,9 +1,9 @@
 export const COMPANY = {
   name: 'FLEETNOVA TECHNOLOGIES LIMITED',
   tagline: 'Technology powering smarter movement.',
-  email: 'hello@fleetnova.ng',
-  phone: '+234 700 000 0000',
-  phoneHref: 'tel:+2347000000000',
+  email: 'info@fleetnova.ng',
+  phone: '+234 802 416 5875',
+  phoneHref: 'tel:+2348024165875',
   location: 'Lagos, Nigeria',
   lastUpdated: 'August 2026',
 } as const
