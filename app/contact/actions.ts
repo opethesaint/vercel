@@ -62,7 +62,7 @@ export async function submitEnquiry(
   }
 
   // 3. Get Resend API key from Vercel
-  const apiKey = process.env.FLEETNOVA_VERCEL
+  const apiKey = process.env.FLEETNOVA_PRODUCTION
 
   if (!apiKey) {
     console.error(
