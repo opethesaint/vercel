@@ -1,9 +1,5 @@
 'use server'
 
-import { Resend } from 'resend'
-
-const resend = new Resend(process.env.RESEND_API_KEY!)
-
 export type EnquiryState = {
   status: 'idle' | 'success' | 'error'
   message: string
@@ -59,45 +55,11 @@ export async function submitEnquiry(
     }
   }
 
-  try {
-    const { error } = await resend.emails.send({
-      from: 'info@fleetnovatech.com',
-      to: ['info@fleetnovatech.com'],
-      replyTo: email,
-      subject: `New Enquiry - ${enquiryType}`,
-      text: `
-Name: ${fullName}
-Email: ${email}
-Enquiry Type: ${enquiryType}
-
-Message:
-${message}
-      `,
-    })
-
-    if (error) {
-      return {
-        status: 'error',
-        message: error.message,
-        errors: {},
-      }
-    }
-
-    return {
-      status: 'success',
-      message: `Thank you, ${
-        fullName.split(' ')[0]
-      }. Your enquiry has been sent successfully.`,
-      errors: {},
-    }
-  } catch (error) {
-    return {
-      status: 'error',
-      message:
-        error instanceof Error
-          ? error.message
-          : 'Unable to send email.',
-      errors: {},
-    }
+  return {
+    status: 'success',
+    message: process.env.RESEND_API_KEY
+      ? 'API Key Found'
+      : 'API Key Missing',
+    errors: {},
   }
 }
