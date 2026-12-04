@@ -1,5 +1,9 @@
 'use server'
 
+import { Resend } from 'resend'
+
+const resend = new Resend(process.env.RESEND_API_KEY!)
+
 export type EnquiryState = {
   status: 'idle' | 'success' | 'error'
   message: string
@@ -55,9 +59,44 @@ export async function submitEnquiry(
     }
   }
 
-  return {
-    status: 'success',
-    message: `Thank you, ${fullName.split(' ')[0]}. Form is working correctly.`,
-    errors: {},
+  try {
+    const result = await resend.emails.send({
+      from: 'onboarding@resend.dev',
+      to: 'info@fleetnovatech.com',
+      subject: `New Enquiry - ${enquiryType}`,
+      text: `
+Name: ${fullName}
+Email: ${email}
+Type: ${enquiryType}
+
+Message:
+${message}
+      `,
+    })
+
+    if (result.error) {
+      return {
+        status: 'error',
+        message: `Resend error: ${result.error.message}`,
+        errors: {},
+      }
+    }
+
+    return {
+      status: 'success',
+      message: `Thank you, ${
+        fullName.split(' ')[0]
+      }. Your enquiry has been sent successfully.`,
+      errors: {},
+    }
+  } catch (error) {
+    return {
+      status: 'error',
+      message:
+        error instanceof Error
+          ? error.message
+          : 'Unknown email error occurred.',
+      errors: {},
+    }
   }
 }
