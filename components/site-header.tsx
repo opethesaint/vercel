@@ -35,12 +35,14 @@ export function SiteHeader() {
     }
   }, [open])
 
+  const textColor = scrolled ? 'text-foreground' : 'text-white'
+
   return (
     <header
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
         scrolled
-          ? 'border-b border-white/10 bg-slate-950/95 backdrop-blur-md'
+          ? 'border-b border-border/70 bg-background/95 backdrop-blur-md'
           : 'border-b border-transparent bg-transparent',
       )}
     >
@@ -53,7 +55,7 @@ export function SiteHeader() {
           aria-label="FLEETNOVA Technologies Limited home"
           onClick={() => setOpen(false)}
         >
-          <Wordmark className="!text-white" />
+          <Wordmark light={!scrolled} />
         </Link>
 
         {/* Desktop Navigation */}
@@ -65,7 +67,10 @@ export function SiteHeader() {
             <Link
               key={link.label}
               href={link.href}
-              className="!text-white text-sm font-semibold transition-colors duration-200 hover:!text-orange-400"
+              className={cn(
+                'text-sm font-semibold transition-colors duration-200 hover:text-orange-400',
+                textColor,
+              )}
             >
               {link.label}
             </Link>
@@ -85,7 +90,10 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-sm !text-white lg:hidden"
+            className={cn(
+              'inline-flex h-10 w-10 items-center justify-center rounded-sm lg:hidden',
+              textColor,
+            )}
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
@@ -101,7 +109,7 @@ export function SiteHeader() {
       {/* Mobile Menu */}
       <div
         className={cn(
-          'fixed inset-x-0 top-16 z-40 origin-top border-b border-white/10 bg-slate-950 transition-all duration-300 lg:hidden',
+          'fixed inset-x-0 top-16 z-40 origin-top border-b border-border bg-background transition-all duration-300 lg:hidden',
           open
             ? 'visible opacity-100'
             : 'invisible -translate-y-2 opacity-0',
@@ -116,7 +124,7 @@ export function SiteHeader() {
               key={link.label}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="border-b border-white/10 py-4 font-display text-2xl tracking-tight !text-white transition-colors hover:!text-orange-400"
+              className="border-b border-border/60 py-4 font-display text-2xl tracking-tight text-foreground hover:text-orange-400"
             >
               {link.label}
             </Link>
