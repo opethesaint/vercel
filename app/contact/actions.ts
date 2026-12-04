@@ -33,23 +33,62 @@ export async function submitEnquiry(
   const enquiryType = String(formData.get('enquiryType') ?? '').trim()
   const message = String(formData.get('message') ?? '').trim()
 
+  const errors: EnquiryState['errors'] = {}
+
+  if (fullName.length < 2) {
+    errors.fullName = 'Please enter your full name.'
+  }
+
+  if (!EMAIL_RE.test(email)) {
+    errors.email = 'Please enter a valid email address.'
+  }
+
+  if (!ENQUIRY_TYPES.includes(enquiryType)) {
+    errors.enquiryType = 'Please select an enquiry type.'
+  }
+
+  if (message.length < 10) {
+    errors.message = 'Please provide a little more detail (10+ characters).'
+  }
+
+  if (Object.keys(errors).length > 0) {
+    return {
+      status: 'error',
+      message: 'Please correct the highlighted fields and try again.',
+      errors,
+    }
+  }
+
   try {
     const response = await resend.emails.send({
-      from: 'onboarding@resend.dev',
-      to: ['info@fleetnovatech.com'],
-      subject: 'Resend Test',
-      text: 'This is a test email from FleetNova.',
+      from: 'info@fleetnovatech.com',
+      to: 'info@fleetnovatech.com',
+      replyTo: email,
+      subject: `New Enquiry - ${enquiryType}`,
+      text: `
+Name: ${fullName}
+Email: ${email}
+Enquiry Type: ${enquiryType}
+
+Message:
+${message}
+      `,
     })
 
     return {
       status: 'success',
-      message: JSON.stringify(response),
+      message: `Thank you, ${
+        fullName.split(' ')[0]
+      }. Your enquiry has been sent successfully.`,
       errors: {},
     }
   } catch (error) {
     return {
       status: 'error',
-      message: String(error),
+      message:
+        error instanceof Error
+          ? error.message
+          : 'Unable to send email.',
       errors: {},
     }
   }
