@@ -1,3 +1,4 @@
+
 import { cn } from '@/lib/utils'
 
 interface WordmarkProps {
@@ -23,7 +24,7 @@ export function Wordmark({ className, stacked = false }: WordmarkProps) {
   return (
     <span
       className={cn(
-        'flex items-baseline gap-2 font-display text-base font-bold tracking-tight',
+        'flex items-baseline gap-1 font-display text-base font-bold tracking-tight',
         className,
       )}
     >
