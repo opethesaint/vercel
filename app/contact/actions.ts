@@ -1,5 +1,9 @@
 'use server'
 
+import { Resend } from 'resend'
+
+const resend = new Resend(process.env.RESEND_API_KEY!)
+
 export type EnquiryState = {
   status: 'idle' | 'success' | 'error'
   message: string
@@ -29,35 +33,24 @@ export async function submitEnquiry(
   const enquiryType = String(formData.get('enquiryType') ?? '').trim()
   const message = String(formData.get('message') ?? '').trim()
 
-  const errors: EnquiryState['errors'] = {}
+  try {
+    const response = await resend.emails.send({
+      from: 'onboarding@resend.dev',
+      to: ['info@fleetnovatech.com'],
+      subject: 'Resend Test',
+      text: 'This is a test email from FleetNova.',
+    })
 
-  if (fullName.length < 2) {
-    errors.fullName = 'Please enter your full name.'
-  }
-
-  if (!EMAIL_RE.test(email)) {
-    errors.email = 'Please enter a valid email address.'
-  }
-
-  if (!ENQUIRY_TYPES.includes(enquiryType)) {
-    errors.enquiryType = 'Please select an enquiry type.'
-  }
-
-  if (message.length < 10) {
-    errors.message = 'Please provide a little more detail (10+ characters).'
-  }
-
-  if (Object.keys(errors).length > 0) {
+    return {
+      status: 'success',
+      message: JSON.stringify(response),
+      errors: {},
+    }
+  } catch (error) {
     return {
       status: 'error',
-      message: 'Please correct the highlighted fields and try again.',
-      errors,
+      message: String(error),
+      errors: {},
     }
-  }
-
-  return {
-    status: 'success',
-    message: 'Resend test bypassed.',
-    errors: {},
   }
 }
