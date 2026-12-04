@@ -1,4 +1,7 @@
+
 'use server'
+
+import { Resend } from 'resend'
 
 export type EnquiryState = {
   status: 'idle' | 'success' | 'error'
@@ -24,11 +27,14 @@ export async function submitEnquiry(
   _prev: EnquiryState,
   formData: FormData,
 ): Promise<EnquiryState> {
+
+  // 1. Collect form data
   const fullName = String(formData.get('fullName') ?? '').trim()
   const email = String(formData.get('email') ?? '').trim()
   const enquiryType = String(formData.get('enquiryType') ?? '').trim()
   const message = String(formData.get('message') ?? '').trim()
 
+  // 2. Validate form fields
   const errors: EnquiryState['errors'] = {}
 
   if (fullName.length < 2) {
@@ -55,12 +61,79 @@ export async function submitEnquiry(
     }
   }
 
- return {
-  status: 'success',
-  message: JSON.stringify({
-    resend: process.env.RESEND_API_KEY ? 'YES' : 'NO',
-    nodeEnv: process.env.NODE_ENV,
-  }),
-  errors: {},
-}
+  // 3. Get Resend API key from Vercel
+  const apiKey = process.env.FLEETNOVA_VERCEL
+
+  if (!apiKey) {
+    console.error(
+      'FLEETNOVA_VERCEL environment variable is missing.'
+    )
+
+    return {
+      status: 'error',
+      message: 'Email service is temporarily unavailable. Please try again later.',
+      errors: {},
+    }
+  }
+
+  // 4. Send enquiry email through Resend
+  try {
+    const resend = new Resend(apiKey)
+
+    const { data, error } = await resend.emails.send({
+      from: 'FleetNova <noreply@fleetnovatech.com>',
+
+      to: ['info@fleetnovatech.com'],
+
+      replyTo: email,
+
+      subject: `New Website Enquiry: ${enquiryType}`,
+
+      text: `
+NEW WEBSITE ENQUIRY
+===================
+
+Full Name: ${fullName}
+
+Email Address: ${email}
+
+Enquiry Type: ${enquiryType}
+
+Message:
+${message}
+
+===================
+Sent from the FleetNova website.
+      `,
+    })
+
+    // 5. Handle Resend errors
+    if (error) {
+      console.error('Resend API Error:', error)
+
+      return {
+        status: 'error',
+        message: 'We could not send your enquiry. Please try again.',
+        errors: {},
+      }
+    }
+
+    // 6. Confirm successful email submission
+    console.log('FleetNova enquiry email sent:', data?.id)
+
+    return {
+      status: 'success',
+      message: 'Thank you! Your enquiry has been received successfully.',
+      errors: {},
+    }
+
+  } catch (err) {
+    console.error('FleetNova email submission failed:', err)
+
+    return {
+      status: 'error',
+      message: 'Something went wrong. Please try again later.',
+      errors: {},
+    }
+  }
 }
