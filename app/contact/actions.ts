@@ -61,12 +61,18 @@ export async function submitEnquiry(
     }
   }
 
-  // 3. Get Resend API key from Vercel
-  const apiKey = process.env.FLEETNOVA_PRODUCTION
+  // 3. Read Resend API key from Vercel
+  const apiKey = process.env.FLEETNOVA_PRODUCTION?.trim()
+
+  // 4. Diagnose environment configuration
+  console.log('FleetNova email configuration:', {
+    apiKeyConfigured: Boolean(apiKey),
+    environment: process.env.NODE_ENV,
+  })
 
   if (!apiKey) {
     console.error(
-      'FLEETNOVA_VERCEL environment variable is missing.'
+      'FLEETNOVA_PRODUCTION is missing from the server environment.'
     )
 
     return {
@@ -76,22 +82,19 @@ export async function submitEnquiry(
     }
   }
 
-  // 4. Send enquiry email through Resend
+  // 5. Send email using Resend
   try {
     const resend = new Resend(apiKey)
 
     const { data, error } = await resend.emails.send({
       from: 'FleetNova <noreply@fleetnovatech.com>',
-
       to: ['info@fleetnovatech.com'],
-
       replyTo: email,
-
       subject: `New Website Enquiry: ${enquiryType}`,
 
       text: `
-NEW WEBSITE ENQUIRY
-===================
+FLEETNOVA WEBSITE ENQUIRY
+=========================
 
 Full Name: ${fullName}
 
@@ -102,14 +105,17 @@ Enquiry Type: ${enquiryType}
 Message:
 ${message}
 
-===================
+=========================
 Sent from the FleetNova website.
       `,
     })
 
-    // 5. Handle Resend errors
+    // 6. Handle Resend API errors
     if (error) {
-      console.error('Resend API Error:', error)
+      console.error('Resend API Error:', {
+        name: error.name,
+        message: error.message,
+      })
 
       return {
         status: 'error',
@@ -118,8 +124,10 @@ Sent from the FleetNova website.
       }
     }
 
-    // 6. Confirm successful email submission
-    console.log('FleetNova enquiry email sent:', data?.id)
+    // 7. Confirm successful submission
+    console.log('FleetNova email successfully accepted by Resend:', {
+      emailId: data?.id,
+    })
 
     return {
       status: 'success',
@@ -128,11 +136,11 @@ Sent from the FleetNova website.
     }
 
   } catch (err) {
-    console.error('FleetNova email submission failed:', err)
+    console.error('FleetNova email sending exception:', err)
 
     return {
       status: 'error',
-      message: 'Something went wrong. Please try again later.',
+      message: 'Something went wrong while sending your enquiry. Please try again.',
       errors: {},
     }
   }
