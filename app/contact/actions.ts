@@ -31,12 +31,21 @@ export async function submitEnquiry(
 
   const errors: EnquiryState['errors'] = {}
 
-  if (fullName.length < 2) errors.fullName = 'Please enter your full name.'
-  if (!EMAIL_RE.test(email)) errors.email = 'Please enter a valid email address.'
-  if (!ENQUIRY_TYPES.includes(enquiryType))
+  if (fullName.length < 2) {
+    errors.fullName = 'Please enter your full name.'
+  }
+
+  if (!EMAIL_RE.test(email)) {
+    errors.email = 'Please enter a valid email address.'
+  }
+
+  if (!ENQUIRY_TYPES.includes(enquiryType)) {
     errors.enquiryType = 'Please select an enquiry type.'
-  if (message.length < 10)
+  }
+
+  if (message.length < 10) {
     errors.message = 'Please provide a little more detail (10+ characters).'
+  }
 
   if (Object.keys(errors).length > 0) {
     return {
@@ -48,7 +57,9 @@ export async function submitEnquiry(
 
   return {
     status: 'success',
-    message: 'Form is working correctly.',
+    message: `Thank you, ${
+      fullName.split(' ')[0]
+    }. Your enquiry has been received and we'll be in touch shortly.`,
     errors: {},
   }
 }
