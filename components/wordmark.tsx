@@ -23,16 +23,16 @@ export function Wordmark({ className, stacked = false }: WordmarkProps) {
   return (
     <span
       className={cn(
-        'flex items-baseline gap-1 font-display text-base font-bold tracking-tight text-white',
+        'flex items-baseline gap-2 font-display text-base font-bold tracking-tight',
         className,
       )}
     >
-      <span className="text-lg text-white">FLEETNOVA</span>
+      <span className="text-lg">FLEETNOVA</span>
       <span
         aria-hidden="true"
         className="h-3.5 w-px bg-accent"
       />
-      <span className="text-[0.68rem] font-medium tracking-[0.22em] text-white">
+      <span className="text-[0.68rem] font-medium tracking-[0.22em] text-foreground/55">
         TECHNOLOGIES
       </span>
     </span>
