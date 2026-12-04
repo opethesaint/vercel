@@ -56,10 +56,10 @@ export async function submitEnquiry(
   }
 
   return {
-    status: 'success',
-    message: process.env.RESEND_API_KEY
-      ? 'API Key Found'
-      : 'API Key Missing',
-    errors: {},
-  }
+  status: 'success',
+  message: process.env.RESEND_API_KEY
+    ? 'API Key Found'
+    : 'API Key Missing',
+  errors: {},
+}
 }
