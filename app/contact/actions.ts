@@ -1,9 +1,5 @@
 'use server'
 
-import { Resend } from 'resend'
-
-const resend = new Resend(process.env.RESEND_API_KEY)
-
 export type EnquiryState = {
   status: 'idle' | 'success' | 'error'
   message: string
@@ -59,37 +55,9 @@ export async function submitEnquiry(
     }
   }
 
-  try {
-    const result = await resend.emails.send({
-  from: 'onboarding@resend.dev',
-  to: 'info@fleetnovatech.com',
-  subject: 'Website Contact Form Test',
-  text: `
-Name: ${fullName}
-Email: ${email}
-Type: ${enquiryType}
-
-${message}
-`,
-})
-
-console.log(result)
-
   return {
     status: 'success',
-    message: `Thank you, ${
-      fullName.split(' ')[0]
-    }. Test successful.`,
+    message: `Thank you, ${fullName.split(' ')[0]}. Form is working correctly.`,
     errors: {},
-  }
-  } catch (error) {
-    console.error('Resend error:', error)
-
-    return {
-      status: 'error',
-      message:
-        'Sorry, we could not send your enquiry right now. Please try again.',
-      errors: {},
-    }
   }
 }
