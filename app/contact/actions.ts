@@ -58,30 +58,45 @@ export async function submitEnquiry(
       errors,
     }
   }
-try {
-  const result = await resend.emails.send({
-    from: 'onboarding@resend.dev',
-    to: 'info@fleetnovatech.com',
-    subject: `New Enquiry - ${enquiryType}`,
-    text: `
+
+  try {
+    const { data, error } = await resend.emails.send({
+      from: 'onboarding@resend.dev',
+      to: ['info@fleetnovatech.com'],
+      subject: `New Enquiry - ${enquiryType}`,
+      text: `
 Name: ${fullName}
 Email: ${email}
-Type: ${enquiryType}
+Enquiry Type: ${enquiryType}
 
 Message:
 ${message}
-`,
-  })
+      `,
+    })
 
-  return {
-    status: 'success',
-    message: JSON.stringify(result),
-    errors: {},
+    if (error) {
+      return {
+        status: 'error',
+        message: error.message,
+        errors: {},
+      }
+    }
+
+    return {
+      status: 'success',
+      message: `Thank you, ${
+        fullName.split(' ')[0]
+      }. Your enquiry has been sent successfully.`,
+      errors: {},
+    }
+  } catch (error) {
+    return {
+      status: 'error',
+      message:
+        error instanceof Error
+          ? error.message
+          : 'Unable to send email.',
+      errors: {},
+    }
   }
-} catch (error) {
-  return {
-    status: 'error',
-    message: JSON.stringify(error),
-    errors: {},
-  }
-}}
+}
