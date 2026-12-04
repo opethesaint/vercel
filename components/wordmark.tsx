@@ -1,8 +1,9 @@
+
+import Image from 'next/image'
 import { cn } from '@/lib/utils'
 
 interface WordmarkProps {
   className?: string
-  /** Stack the two lines for large footer usage. */
   stacked?: boolean
 }
 
@@ -21,20 +22,16 @@ export function Wordmark({ className, stacked = false }: WordmarkProps) {
   }
 
   return (
-    <span
+    <Image
+      src="/fleetnova-logo.png"
+      alt="FleetNova Technologies Limited"
+      width={280}
+      height={70}
+      priority
       className={cn(
-        'flex items-baseline gap-2 font-display text-base font-bold tracking-tight',
+        'h-10 w-auto max-w-[220px] object-contain',
         className,
       )}
-    >
-      <span className="text-lg">FLEETNOVA</span>
-      <span
-        aria-hidden="true"
-        className="h-3.5 w-px bg-accent"
-      />
-      <span className="text-[0.68rem] font-medium tracking-[0.22em] text-foreground/55">
-        TECHNOLOGIES
-      </span>
-    </span>
+    />
   )
 }
