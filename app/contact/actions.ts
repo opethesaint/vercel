@@ -75,13 +75,13 @@ ${message}
 
 console.log(result)
 
-    return {
-      status: 'success',
-      message: `Thank you, ${
-        fullName.split(' ')[0]
-      }. Your enquiry has reached the FLEETNOVA team and we'll be in touch shortly.`,
-      errors: {},
-    }
+  return {
+    status: 'success',
+    message: `Thank you, ${
+      fullName.split(' ')[0]
+    }. Test successful.`,
+    errors: {},
+  }
   } catch (error) {
     console.error('Resend error:', error)
 
