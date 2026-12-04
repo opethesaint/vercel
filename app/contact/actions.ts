@@ -59,22 +59,17 @@ export async function submitEnquiry(
     }
   }
 try {
-  const response = await resend.emails.send({
-    from: 'info@fleetnovatech.com',
-    to: ['info@fleetnovatech.com'],
-    subject: 'Resend Test',
-    text: 'This is a test email.',
-  })
-
   return {
     status: 'success',
-    message: JSON.stringify(response),
+    message: process.env.RESEND_API_KEY
+      ? 'API Key Found'
+      : 'API Key Missing',
     errors: {},
   }
-} catch (error: any) {
+} catch {
   return {
     status: 'error',
-    message: JSON.stringify(error),
+    message: 'Test failed',
     errors: {},
   }
 }}
