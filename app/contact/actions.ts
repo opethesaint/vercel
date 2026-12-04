@@ -58,45 +58,30 @@ export async function submitEnquiry(
       errors,
     }
   }
-
-  try {
-    const result = await resend.emails.send({
-      from: 'onboarding@resend.dev',
-      to: 'info@fleetnovatech.com',
-      subject: `New Enquiry - ${enquiryType}`,
-      text: `
+try {
+  const result = await resend.emails.send({
+    from: 'onboarding@resend.dev',
+    to: 'info@fleetnovatech.com',
+    subject: `New Enquiry - ${enquiryType}`,
+    text: `
 Name: ${fullName}
 Email: ${email}
 Type: ${enquiryType}
 
 Message:
 ${message}
-      `,
-    })
+`,
+  })
 
-    if (result.error) {
-      return {
-        status: 'error',
-        message: `Resend error: ${result.error.message}`,
-        errors: {},
-      }
-    }
-
-    return {
-      status: 'success',
-      message: `Thank you, ${
-        fullName.split(' ')[0]
-      }. Your enquiry has been sent successfully.`,
-      errors: {},
-    }
-  } catch (error) {
-    return {
-      status: 'error',
-      message:
-        error instanceof Error
-          ? error.message
-          : 'Unknown email error occurred.',
-      errors: {},
-    }
+  return {
+    status: 'success',
+    message: JSON.stringify(result),
+    errors: {},
   }
-}
+} catch (error) {
+  return {
+    status: 'error',
+    message: JSON.stringify(error),
+    errors: {},
+  }
+}}
