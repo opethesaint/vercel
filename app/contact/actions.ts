@@ -60,24 +60,20 @@ export async function submitEnquiry(
   }
 
   try {
-    console.log('Submitting email via Resend')
-
     const result = await resend.emails.send({
-      from: 'onboarding@resend.dev',
-      to: 'info@fleetnovatech.com',
-      replyTo: email,
-      subject: `New Enquiry - ${enquiryType}`,
-      text: `
+  from: 'onboarding@resend.dev',
+  to: 'info@fleetnovatech.com',
+  subject: 'Website Contact Form Test',
+  text: `
 Name: ${fullName}
 Email: ${email}
-Enquiry Type: ${enquiryType}
+Type: ${enquiryType}
 
-Message:
 ${message}
-      `,
-    })
+`,
+})
 
-    console.log('Resend result:', result)
+console.log(result)
 
     return {
       status: 'success',
