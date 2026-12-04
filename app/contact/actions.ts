@@ -1,9 +1,5 @@
 'use server'
 
-import { Resend } from 'resend'
-
-const resend = new Resend(process.env.RESEND_API_KEY!)
-
 export type EnquiryState = {
   status: 'idle' | 'success' | 'error'
   message: string
@@ -58,7 +54,7 @@ export async function submitEnquiry(
       errors,
     }
   }
-try {
+
   return {
     status: 'success',
     message: process.env.RESEND_API_KEY
@@ -66,10 +62,4 @@ try {
       : 'API Key Missing',
     errors: {},
   }
-} catch {
-  return {
-    status: 'error',
-    message: 'Test failed',
-    errors: {},
-  }
-}}
+}
