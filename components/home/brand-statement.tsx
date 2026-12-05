@@ -1,11 +1,12 @@
+
 import { Reveal } from '@/components/reveal'
 
 export function BrandStatement() {
   return (
-    <section className="bg-background">
-      <div className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-40">
+    <section className="overflow-hidden bg-background">
+      <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24 lg:py-40">
         <Reveal>
-          <h2 className="text-balance font-display text-5xl font-bold leading-[0.98] tracking-tight text-foreground sm:text-7xl lg:text-8xl">
+          <h2 className="text-balance font-display text-4xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-7xl lg:text-8xl">
             Better technology
             <br />
             creates{' '}
