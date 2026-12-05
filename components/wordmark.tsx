@@ -6,11 +6,14 @@ interface WordmarkProps {
   stacked?: boolean
 }
 
-export function Wordmark({ className, stacked = false }: WordmarkProps) {
+export function Wordmark({
+  className,
+  stacked = false,
+}: WordmarkProps) {
   if (stacked) {
     return (
       <span className={cn('block font-display leading-[0.95]', className)}>
-        <span className="block text-4xl font-bold tracking-tight sm:text-5xl">
+        <span className="block text-4xl font-bold tracking-tight text-white sm:text-5xl">
           FLEETNOVA
         </span>
 
@@ -28,14 +31,16 @@ export function Wordmark({ className, stacked = false }: WordmarkProps) {
         className,
       )}
     >
-      <span className="text-lg font-bold">FLEETNOVA</span>
+      <span className="text-lg font-bold text-current">
+        FLEETNOVA
+      </span>
 
       <span
         aria-hidden="true"
         className="h-3.5 w-px bg-orange-400"
       />
 
-      <span className="text-[0.68rem] font-semibold tracking-[0.22em]">
+      <span className="text-[0.68rem] font-semibold tracking-[0.22em] text-current">
         TECHNOLOGIES
       </span>
     </span>
