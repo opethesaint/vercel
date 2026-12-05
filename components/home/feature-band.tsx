@@ -1,3 +1,4 @@
+
 import Image from 'next/image'
 import { Reveal } from '@/components/reveal'
 import { cn } from '@/lib/utils'
@@ -25,43 +26,61 @@ export function FeatureBand({
   tone = 'light',
 }: FeatureBandProps) {
   return (
-    <section className={cn(tone === 'muted' ? 'bg-secondary' : 'bg-background')}>
-      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-5 py-20 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-28">
+    <section
+      className={cn(
+        tone === 'muted' ? 'bg-secondary' : 'bg-background'
+      )}
+    >
+      <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 px-5 py-14 sm:gap-10 sm:px-8 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:py-28">
+
+        {/* Image */}
         <Reveal
-          className={cn(reverse ? 'lg:order-2' : 'lg:order-1')}
+          className={cn(
+            'min-w-0',
+            reverse ? 'lg:order-2' : 'lg:order-1'
+          )}
         >
-          <div className="relative aspect-[5/4] overflow-hidden rounded-sm bg-muted">
+          <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-muted sm:aspect-[5/4]">
             <Image
               src={image || '/placeholder.svg'}
               alt={alt}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover"
+              className="object-cover transition-transform duration-700 ease-out hover:scale-[1.02]"
             />
           </div>
         </Reveal>
 
+        {/* Content */}
         <Reveal
           delay={120}
-          className={cn(reverse ? 'lg:order-1' : 'lg:order-2')}
+          className={cn(
+            'min-w-0',
+            reverse ? 'lg:order-1' : 'lg:order-2'
+          )}
         >
           <p className="flex items-center gap-3 text-xs font-medium uppercase tracking-[0.28em] text-muted-foreground">
-            <span className="h-px w-8 bg-accent" aria-hidden="true" />
+            <span
+              className="h-px w-8 bg-accent"
+              aria-hidden="true"
+            />
             {eyebrow}
           </p>
-          <h2 className="mt-5 text-balance font-display text-4xl font-bold leading-[1.03] tracking-tight text-foreground sm:text-5xl">
+
+          <h2 className="mt-4 text-balance font-display text-4xl font-bold leading-[1.03] tracking-tight text-foreground sm:mt-5 sm:text-5xl">
             {heading}
           </h2>
-          <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
+
+          <p className="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg">
             {body}
           </p>
 
           {tags && tags.length > 0 && (
-            <ul className="mt-8 flex flex-wrap gap-2.5">
+            <ul className="mt-6 flex flex-wrap gap-2 sm:mt-8 sm:gap-2.5">
               {tags.map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-sm border border-border bg-background px-4 py-2 text-sm font-medium text-foreground"
+                  className="rounded-sm border border-border bg-background px-3 py-2 text-sm font-medium text-foreground sm:px-4"
                 >
                   {tag}
                 </li>
@@ -69,6 +88,7 @@ export function FeatureBand({
             </ul>
           )}
         </Reveal>
+
       </div>
     </section>
   )
