@@ -27,14 +27,15 @@ export async function submitEnquiry(
   _prev: EnquiryState,
   formData: FormData,
 ): Promise<EnquiryState> {
-
   // 1. Collect form data
   const fullName = String(formData.get('fullName') ?? '').trim()
   const email = String(formData.get('email') ?? '').trim()
+  const phone = String(formData.get('phone') ?? '').trim()
+  const company = String(formData.get('company') ?? '').trim()
   const enquiryType = String(formData.get('enquiryType') ?? '').trim()
   const message = String(formData.get('message') ?? '').trim()
 
-  // 2. Validate form fields
+  // 2. Validate required fields
   const errors: EnquiryState['errors'] = {}
 
   if (fullName.length < 2) {
@@ -61,19 +62,16 @@ export async function submitEnquiry(
     }
   }
 
-  // 3. Read Resend API key from Vercel
+  // 3. Read Resend API key from server environment
   const apiKey = process.env.FLEETNOVA_PRODUCTION?.trim()
 
-  // 4. Diagnose environment configuration
   console.log('FleetNova email configuration:', {
     apiKeyConfigured: Boolean(apiKey),
     environment: process.env.NODE_ENV,
   })
 
   if (!apiKey) {
-    console.error(
-      'FLEETNOVA_PRODUCTION is missing from the server environment.'
-    )
+    console.error('FLEETNOVA_PRODUCTION is missing from the server environment.')
 
     return {
       status: 'error',
@@ -82,7 +80,7 @@ export async function submitEnquiry(
     }
   }
 
-  // 5. Send email using Resend
+  // 4. Send enquiry email using Resend
   try {
     const resend = new Resend(apiKey)
 
@@ -98,7 +96,11 @@ FLEETNOVA WEBSITE ENQUIRY
 
 Full Name: ${fullName}
 
+Company: ${company || 'Not provided'}
+
 Email Address: ${email}
+
+Phone Number: ${phone || 'Not provided'}
 
 Enquiry Type: ${enquiryType}
 
@@ -107,10 +109,10 @@ ${message}
 
 =========================
 Sent from the FleetNova website.
-      `,
+      `.trim(),
     })
 
-    // 6. Handle Resend API errors
+    // 5. Handle Resend errors
     if (error) {
       console.error('Resend API Error:', {
         name: error.name,
@@ -124,8 +126,8 @@ Sent from the FleetNova website.
       }
     }
 
-    // 7. Confirm successful submission
-    console.log('FleetNova email successfully accepted by Resend:', {
+    // 6. Confirm successful submission
+    console.log('FleetNova enquiry accepted by Resend:', {
       emailId: data?.id,
     })
 
@@ -134,7 +136,6 @@ Sent from the FleetNova website.
       message: 'Thank you! Your enquiry has been received successfully.',
       errors: {},
     }
-
   } catch (err) {
     console.error('FleetNova email sending exception:', err)
 
