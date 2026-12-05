@@ -22,6 +22,7 @@ export function SiteHeader() {
     const onScroll = () => setScrolled(window.scrollY > 16)
 
     onScroll()
+
     window.addEventListener('scroll', onScroll, { passive: true })
 
     return () => window.removeEventListener('scroll', onScroll)
@@ -35,27 +36,25 @@ export function SiteHeader() {
     }
   }, [open])
 
-  const textColor = scrolled ? 'text-foreground' : 'text-white'
-
   return (
     <header
       className={cn(
-        'fixed inset-x-0 top-0 z-50 transition-colors duration-300',
+        'fixed inset-x-0 top-0 z-50 transition-all duration-300',
         scrolled
-          ? 'border-b border-border/70 bg-background/95 backdrop-blur-md'
-          : 'border-b border-transparent bg-transparent',
+          ? 'border-b border-border/70 bg-background/95 text-slate-900 shadow-sm backdrop-blur-md'
+          : 'border-b border-transparent bg-transparent text-white',
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-20">
 
-        {/* FleetNova Branding */}
+        {/* FleetNova Logo */}
         <Link
           href="/"
-          className="shrink-0"
+          className="shrink-0 text-current"
           aria-label="FLEETNOVA Technologies Limited home"
           onClick={() => setOpen(false)}
         >
-          <Wordmark light={!scrolled} />
+          <Wordmark className="text-current" />
         </Link>
 
         {/* Desktop Navigation */}
@@ -67,10 +66,7 @@ export function SiteHeader() {
             <Link
               key={link.label}
               href={link.href}
-              className={cn(
-                'text-sm font-semibold transition-colors duration-200 hover:text-orange-400',
-                textColor,
-              )}
+              className="text-sm font-semibold text-current transition-opacity duration-200 hover:opacity-70"
             >
               {link.label}
             </Link>
@@ -79,6 +75,7 @@ export function SiteHeader() {
 
         {/* Header Actions */}
         <div className="flex items-center gap-3">
+
           <Link
             href="/contact"
             className="hidden items-center rounded-sm bg-primary px-5 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90 lg:inline-flex"
@@ -90,10 +87,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className={cn(
-              'inline-flex h-10 w-10 items-center justify-center rounded-sm lg:hidden',
-              textColor,
-            )}
+            className="inline-flex h-10 w-10 items-center justify-center rounded-sm text-current lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
           >
@@ -106,12 +100,12 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile Menu */}
+      {/* Mobile Navigation */}
       <div
         className={cn(
-          'fixed inset-x-0 top-16 z-40 origin-top border-b border-border bg-background transition-all duration-300 lg:hidden',
+          'fixed inset-x-0 top-16 z-40 origin-top border-b border-border bg-background text-foreground transition-all duration-300 lg:hidden',
           open
-            ? 'visible opacity-100'
+            ? 'visible translate-y-0 opacity-100'
             : 'invisible -translate-y-2 opacity-0',
         )}
       >
@@ -124,7 +118,7 @@ export function SiteHeader() {
               key={link.label}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="border-b border-border/60 py-4 font-display text-2xl tracking-tight text-foreground hover:text-orange-400"
+              className="border-b border-border/60 py-4 font-display text-2xl tracking-tight text-foreground"
             >
               {link.label}
             </Link>
