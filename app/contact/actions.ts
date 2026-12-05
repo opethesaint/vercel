@@ -2,6 +2,8 @@
 'use server'
 
 import { Resend } from 'resend'
+import { headers } from 'next/headers'
+import { ratelimit } from '@/lib/rate-limit'
 
 export type EnquiryState = {
   status: 'idle' | 'success' | 'error'
@@ -28,11 +30,14 @@ export async function submitEnquiry(
   formData: FormData,
 ): Promise<EnquiryState> {
 
-  // 1. Honeypot spam protection
-  const website = String(formData.get('website') ?? '').trim()
+  console.log('FLEETNOVA ENQUIRY ACTION STARTED')
 
-  if (website) {
-    // Silently reject automated submissions.
+  // 1. Honeypot spam protection
+  const faxNumber = String(formData.get('faxNumber') ?? '').trim()
+
+  console.log('HONEYPOT CHECK:', faxNumber ? 'FILLED' : 'EMPTY')
+
+  if (faxNumber) {
     return {
       status: 'success',
       message: 'Thank you! Your enquiry has been received successfully.',
@@ -40,7 +45,46 @@ export async function submitEnquiry(
     }
   }
 
-  // 2. Collect form data
+  // 2. Identify visitor IP address
+  const requestHeaders = await headers()
+
+  const forwardedFor =
+    requestHeaders.get('x-vercel-forwarded-for') ||
+    requestHeaders.get('x-forwarded-for')
+
+  const ip =
+    forwardedFor?.split(',')[0]?.trim() ||
+    requestHeaders.get('x-real-ip') ||
+    'unknown'
+
+  // 3. Apply Redis rate limiting
+  // Original rate-limit implementation preserved.
+  try {
+    const { success, remaining } = await ratelimit.limit(ip)
+
+    console.log('FleetNova rate limit:', {
+      remaining,
+      allowed: success,
+    })
+
+    if (!success) {
+      return {
+        status: 'error',
+        message: 'Too many enquiries. Please wait a minute before trying again.',
+        errors: {},
+      }
+    }
+  } catch (error) {
+    console.error('FleetNova rate limiter failed:', error)
+
+    return {
+      status: 'error',
+      message: 'Our security service is temporarily unavailable. Please try again later.',
+      errors: {},
+    }
+  }
+
+  // 4. Collect form data
   const fullName = String(formData.get('fullName') ?? '').trim()
   const email = String(formData.get('email') ?? '').trim()
   const phone = String(formData.get('phone') ?? '').trim()
@@ -48,7 +92,7 @@ export async function submitEnquiry(
   const enquiryType = String(formData.get('enquiryType') ?? '').trim()
   const message = String(formData.get('message') ?? '').trim()
 
-  // 3. Validate required fields and input lengths
+  // 5. Validate required fields
   const errors: EnquiryState['errors'] = {}
 
   if (fullName.length < 2 || fullName.length > 100) {
@@ -83,11 +127,13 @@ export async function submitEnquiry(
     }
   }
 
-  // 4. Read Resend API key
+  // 6. Read Resend API key
   const apiKey = process.env.FLEETNOVA_PRODUCTION?.trim()
 
   if (!apiKey) {
-    console.error('FLEETNOVA_PRODUCTION is missing from the server environment.')
+    console.error(
+      'FLEETNOVA_PRODUCTION is missing from the server environment.'
+    )
 
     return {
       status: 'error',
@@ -96,7 +142,7 @@ export async function submitEnquiry(
     }
   }
 
-  // 5. Send enquiry through Resend
+  // 7. Send enquiry through Resend
   try {
     const resend = new Resend(apiKey)
 
@@ -128,7 +174,7 @@ Sent from the FleetNova website.
       `.trim(),
     })
 
-    // 6. Handle Resend errors
+    // 8. Handle Resend errors
     if (error) {
       console.error('Resend API Error:', {
         name: error.name,
@@ -142,7 +188,7 @@ Sent from the FleetNova website.
       }
     }
 
-    // 7. Confirm successful submission
+    // 9. Confirm successful submission
     console.log('FleetNova enquiry accepted by Resend:', {
       emailId: data?.id,
     })

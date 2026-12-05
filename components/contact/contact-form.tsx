@@ -38,7 +38,7 @@ function SubmitButton() {
       {pending ? (
         <>
           <Loader2 className="h-4 w-4 animate-spin" />
-          Sending…
+          Sending...
         </>
       ) : (
         <>
@@ -69,7 +69,7 @@ function FieldError({
 export function ContactForm() {
   const [state, formAction] = useActionState(
     submitEnquiry,
-    initialState,
+    initialState
   )
 
   const formRef = useRef<HTMLFormElement>(null)
@@ -110,13 +110,13 @@ export function ContactForm() {
         className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
         aria-hidden="true"
       >
-        <label htmlFor="website">
+        <label htmlFor="faxNumber">
           Leave this field empty
         </label>
 
         <input
-          id="website"
-          name="website"
+          id="faxNumber"
+          name="faxNumber"
           type="text"
           tabIndex={-1}
           autoComplete="off"
@@ -136,12 +136,8 @@ export function ContactForm() {
       {/* Name, Company, Email and Phone */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
 
-        {/* Full Name */}
         <div>
-          <label
-            htmlFor="fullName"
-            className="mb-2 block text-sm font-medium text-foreground"
-          >
+          <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-foreground">
             Full Name <span className="text-accent">*</span>
           </label>
 
@@ -154,25 +150,16 @@ export function ContactForm() {
             aria-describedby="fullName-error"
             className={cn(
               fieldBase,
-              state.errors.fullName
-                ? 'border-destructive'
-                : 'border-border',
+              state.errors.fullName ? 'border-destructive' : 'border-border'
             )}
             placeholder="Ada Okafor"
           />
 
-          <FieldError
-            id="fullName-error"
-            message={state.errors.fullName}
-          />
+          <FieldError id="fullName-error" message={state.errors.fullName} />
         </div>
 
-        {/* Company */}
         <div>
-          <label
-            htmlFor="company"
-            className="mb-2 block text-sm font-medium text-foreground"
-          >
+          <label htmlFor="company" className="mb-2 block text-sm font-medium text-foreground">
             Company
           </label>
 
@@ -186,12 +173,8 @@ export function ContactForm() {
           />
         </div>
 
-        {/* Email */}
         <div>
-          <label
-            htmlFor="email"
-            className="mb-2 block text-sm font-medium text-foreground"
-          >
+          <label htmlFor="email" className="mb-2 block text-sm font-medium text-foreground">
             Email <span className="text-accent">*</span>
           </label>
 
@@ -204,25 +187,16 @@ export function ContactForm() {
             aria-describedby="email-error"
             className={cn(
               fieldBase,
-              state.errors.email
-                ? 'border-destructive'
-                : 'border-border',
+              state.errors.email ? 'border-destructive' : 'border-border'
             )}
             placeholder="you@company.com"
           />
 
-          <FieldError
-            id="email-error"
-            message={state.errors.email}
-          />
+          <FieldError id="email-error" message={state.errors.email} />
         </div>
 
-        {/* Phone */}
         <div>
-          <label
-            htmlFor="phone"
-            className="mb-2 block text-sm font-medium text-foreground"
-          >
+          <label htmlFor="phone" className="mb-2 block text-sm font-medium text-foreground">
             Phone
           </label>
 
@@ -232,17 +206,14 @@ export function ContactForm() {
             type="tel"
             autoComplete="tel"
             className={cn(fieldBase, 'border-border')}
-            placeholder="+234 …"
+            placeholder="+234 ..."
           />
         </div>
       </div>
 
       {/* Enquiry Type */}
       <div>
-        <label
-          htmlFor="enquiryType"
-          className="mb-2 block text-sm font-medium text-foreground"
-        >
+        <label htmlFor="enquiryType" className="mb-2 block text-sm font-medium text-foreground">
           Enquiry Type <span className="text-accent">*</span>
         </label>
 
@@ -254,15 +225,8 @@ export function ContactForm() {
           aria-describedby="enquiryType-error"
           className={cn(
             fieldBase,
-            'appearance-none bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat pr-10',
-            state.errors.enquiryType
-              ? 'border-destructive'
-              : 'border-border',
+            state.errors.enquiryType ? 'border-destructive' : 'border-border'
           )}
-          style={{
-            backgroundImage:
-              "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E\")",
-          }}
         >
           <option value="" disabled>
             Select an enquiry type
@@ -283,10 +247,7 @@ export function ContactForm() {
 
       {/* Message */}
       <div>
-        <label
-          htmlFor="message"
-          className="mb-2 block text-sm font-medium text-foreground"
-        >
+        <label htmlFor="message" className="mb-2 block text-sm font-medium text-foreground">
           Message <span className="text-accent">*</span>
         </label>
 
@@ -299,11 +260,9 @@ export function ContactForm() {
           className={cn(
             fieldBase,
             'resize-y',
-            state.errors.message
-              ? 'border-destructive'
-              : 'border-border',
+            state.errors.message ? 'border-destructive' : 'border-border'
           )}
-          placeholder="Tell us a little about your enquiry…"
+          placeholder="Tell us a little about your enquiry..."
         />
 
         <FieldError
