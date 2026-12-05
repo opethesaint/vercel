@@ -40,8 +40,11 @@ export function SiteHeader() {
       className={cn(
         'fixed inset-x-0 top-0 z-50 transition-all duration-300',
         scrolled
-          ? 'border-b border-border/70 bg-background/95 text-slate-900 shadow-sm backdrop-blur-md'
-          : 'border-b border-transparent bg-transparent text-white',
+  ? cn(
+      'border-b border-border/70 bg-background/95 text-slate-900 shadow-sm',
+      open ? 'backdrop-blur-none' : 'backdrop-blur-md',
+    )
+  : 'border-b border-transparent bg-transparent text-white',
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8 lg:h-20">
