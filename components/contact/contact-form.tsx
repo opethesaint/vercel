@@ -1,3 +1,4 @@
+
 'use client'
 
 import { useActionState, useEffect, useRef } from 'react'
@@ -16,13 +17,18 @@ const ENQUIRY_TYPES = [
   'Other',
 ]
 
-const initialState: EnquiryState = { status: 'idle', message: '', errors: {} }
+const initialState: EnquiryState = {
+  status: 'idle',
+  message: '',
+  errors: {},
+}
 
 const fieldBase =
   'w-full rounded-sm border bg-background px-4 py-3 text-foreground outline-none transition-colors placeholder:text-muted-foreground/60 focus:border-accent focus:ring-2 focus:ring-accent/20'
 
 function SubmitButton() {
   const { pending } = useFormStatus()
+
   return (
     <button
       type="submit"
@@ -44,8 +50,15 @@ function SubmitButton() {
   )
 }
 
-function FieldError({ id, message }: { id: string; message?: string }) {
+function FieldError({
+  id,
+  message,
+}: {
+  id: string
+  message?: string
+}) {
   if (!message) return null
+
   return (
     <p id={id} className="mt-2 text-sm text-destructive">
       {message}
@@ -54,7 +67,11 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 }
 
 export function ContactForm() {
-  const [state, formAction] = useActionState(submitEnquiry, initialState)
+  const [state, formAction] = useActionState(
+    submitEnquiry,
+    initialState,
+  )
+
   const formRef = useRef<HTMLFormElement>(null)
 
   useEffect(() => {
@@ -69,9 +86,11 @@ export function ContactForm() {
         <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-accent/15 text-accent">
           <CheckCircle2 className="h-6 w-6" />
         </span>
+
         <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight text-foreground">
           Enquiry received
         </h3>
+
         <p className="mt-3 max-w-md leading-relaxed text-muted-foreground">
           {state.message}
         </p>
@@ -80,7 +99,31 @@ export function ContactForm() {
   }
 
   return (
-    <form ref={formRef} action={formAction} noValidate className="space-y-6">
+    <form
+      ref={formRef}
+      action={formAction}
+      noValidate
+      className="space-y-6"
+    >
+      {/* Honeypot spam protection */}
+      <div
+        className="absolute -left-[10000px] top-auto h-px w-px overflow-hidden"
+        aria-hidden="true"
+      >
+        <label htmlFor="website">
+          Leave this field empty
+        </label>
+
+        <input
+          id="website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+        />
+      </div>
+
+      {/* Error Message */}
       {state.status === 'error' && state.message && (
         <div
           role="alert"
@@ -90,11 +133,18 @@ export function ContactForm() {
         </div>
       )}
 
+      {/* Name, Company, Email and Phone */}
       <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+
+        {/* Full Name */}
         <div>
-          <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-foreground">
+          <label
+            htmlFor="fullName"
+            className="mb-2 block text-sm font-medium text-foreground"
+          >
             Full Name <span className="text-accent">*</span>
           </label>
+
           <input
             id="fullName"
             name="fullName"
@@ -102,16 +152,30 @@ export function ContactForm() {
             autoComplete="name"
             aria-invalid={!!state.errors.fullName}
             aria-describedby="fullName-error"
-            className={cn(fieldBase, state.errors.fullName ? 'border-destructive' : 'border-border')}
+            className={cn(
+              fieldBase,
+              state.errors.fullName
+                ? 'border-destructive'
+                : 'border-border',
+            )}
             placeholder="Ada Okafor"
           />
-          <FieldError id="fullName-error" message={state.errors.fullName} />
+
+          <FieldError
+            id="fullName-error"
+            message={state.errors.fullName}
+          />
         </div>
 
+        {/* Company */}
         <div>
-          <label htmlFor="company" className="mb-2 block text-sm font-medium text-foreground">
+          <label
+            htmlFor="company"
+            className="mb-2 block text-sm font-medium text-foreground"
+          >
             Company
           </label>
+
           <input
             id="company"
             name="company"
@@ -122,10 +186,15 @@ export function ContactForm() {
           />
         </div>
 
+        {/* Email */}
         <div>
-          <label htmlFor="email" className="mb-2 block text-sm font-medium text-foreground">
+          <label
+            htmlFor="email"
+            className="mb-2 block text-sm font-medium text-foreground"
+          >
             Email <span className="text-accent">*</span>
           </label>
+
           <input
             id="email"
             name="email"
@@ -133,16 +202,30 @@ export function ContactForm() {
             autoComplete="email"
             aria-invalid={!!state.errors.email}
             aria-describedby="email-error"
-            className={cn(fieldBase, state.errors.email ? 'border-destructive' : 'border-border')}
+            className={cn(
+              fieldBase,
+              state.errors.email
+                ? 'border-destructive'
+                : 'border-border',
+            )}
             placeholder="you@company.com"
           />
-          <FieldError id="email-error" message={state.errors.email} />
+
+          <FieldError
+            id="email-error"
+            message={state.errors.email}
+          />
         </div>
 
+        {/* Phone */}
         <div>
-          <label htmlFor="phone" className="mb-2 block text-sm font-medium text-foreground">
+          <label
+            htmlFor="phone"
+            className="mb-2 block text-sm font-medium text-foreground"
+          >
             Phone
           </label>
+
           <input
             id="phone"
             name="phone"
@@ -154,10 +237,15 @@ export function ContactForm() {
         </div>
       </div>
 
+      {/* Enquiry Type */}
       <div>
-        <label htmlFor="enquiryType" className="mb-2 block text-sm font-medium text-foreground">
+        <label
+          htmlFor="enquiryType"
+          className="mb-2 block text-sm font-medium text-foreground"
+        >
           Enquiry Type <span className="text-accent">*</span>
         </label>
+
         <select
           id="enquiryType"
           name="enquiryType"
@@ -167,7 +255,9 @@ export function ContactForm() {
           className={cn(
             fieldBase,
             'appearance-none bg-[length:1rem] bg-[right_1rem_center] bg-no-repeat pr-10',
-            state.errors.enquiryType ? 'border-destructive' : 'border-border',
+            state.errors.enquiryType
+              ? 'border-destructive'
+              : 'border-border',
           )}
           style={{
             backgroundImage:
@@ -177,19 +267,29 @@ export function ContactForm() {
           <option value="" disabled>
             Select an enquiry type
           </option>
+
           {ENQUIRY_TYPES.map((type) => (
             <option key={type} value={type}>
               {type}
             </option>
           ))}
         </select>
-        <FieldError id="enquiryType-error" message={state.errors.enquiryType} />
+
+        <FieldError
+          id="enquiryType-error"
+          message={state.errors.enquiryType}
+        />
       </div>
 
+      {/* Message */}
       <div>
-        <label htmlFor="message" className="mb-2 block text-sm font-medium text-foreground">
+        <label
+          htmlFor="message"
+          className="mb-2 block text-sm font-medium text-foreground"
+        >
           Message <span className="text-accent">*</span>
         </label>
+
         <textarea
           id="message"
           name="message"
@@ -199,11 +299,17 @@ export function ContactForm() {
           className={cn(
             fieldBase,
             'resize-y',
-            state.errors.message ? 'border-destructive' : 'border-border',
+            state.errors.message
+              ? 'border-destructive'
+              : 'border-border',
           )}
           placeholder="Tell us a little about your enquiry…"
         />
-        <FieldError id="message-error" message={state.errors.message} />
+
+        <FieldError
+          id="message-error"
+          message={state.errors.message}
+        />
       </div>
 
       <SubmitButton />

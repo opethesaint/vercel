@@ -27,7 +27,20 @@ export async function submitEnquiry(
   _prev: EnquiryState,
   formData: FormData,
 ): Promise<EnquiryState> {
-  // 1. Collect form data
+
+  // 1. Honeypot spam protection
+  const website = String(formData.get('website') ?? '').trim()
+
+  if (website) {
+    // Silently reject automated submissions.
+    return {
+      status: 'success',
+      message: 'Thank you! Your enquiry has been received successfully.',
+      errors: {},
+    }
+  }
+
+  // 2. Collect form data
   const fullName = String(formData.get('fullName') ?? '').trim()
   const email = String(formData.get('email') ?? '').trim()
   const phone = String(formData.get('phone') ?? '').trim()
@@ -35,14 +48,14 @@ export async function submitEnquiry(
   const enquiryType = String(formData.get('enquiryType') ?? '').trim()
   const message = String(formData.get('message') ?? '').trim()
 
-  // 2. Validate required fields
+  // 3. Validate required fields and input lengths
   const errors: EnquiryState['errors'] = {}
 
-  if (fullName.length < 2) {
-    errors.fullName = 'Please enter your full name.'
+  if (fullName.length < 2 || fullName.length > 100) {
+    errors.fullName = 'Please enter a valid full name (2–100 characters).'
   }
 
-  if (!EMAIL_RE.test(email)) {
+  if (email.length > 254 || !EMAIL_RE.test(email)) {
     errors.email = 'Please enter a valid email address.'
   }
 
@@ -50,8 +63,16 @@ export async function submitEnquiry(
     errors.enquiryType = 'Please select an enquiry type.'
   }
 
-  if (message.length < 10) {
-    errors.message = 'Please provide a little more detail (10+ characters).'
+  if (message.length < 10 || message.length > 5000) {
+    errors.message = 'Your message must contain 10–5000 characters.'
+  }
+
+  if (phone.length > 40 || company.length > 150) {
+    return {
+      status: 'error',
+      message: 'Please check your phone number or company name.',
+      errors: {},
+    }
   }
 
   if (Object.keys(errors).length > 0) {
@@ -62,13 +83,8 @@ export async function submitEnquiry(
     }
   }
 
-  // 3. Read Resend API key from server environment
+  // 4. Read Resend API key
   const apiKey = process.env.FLEETNOVA_PRODUCTION?.trim()
-
-  console.log('FleetNova email configuration:', {
-    apiKeyConfigured: Boolean(apiKey),
-    environment: process.env.NODE_ENV,
-  })
 
   if (!apiKey) {
     console.error('FLEETNOVA_PRODUCTION is missing from the server environment.')
@@ -80,7 +96,7 @@ export async function submitEnquiry(
     }
   }
 
-  // 4. Send enquiry email using Resend
+  // 5. Send enquiry through Resend
   try {
     const resend = new Resend(apiKey)
 
@@ -112,7 +128,7 @@ Sent from the FleetNova website.
       `.trim(),
     })
 
-    // 5. Handle Resend errors
+    // 6. Handle Resend errors
     if (error) {
       console.error('Resend API Error:', {
         name: error.name,
@@ -126,7 +142,7 @@ Sent from the FleetNova website.
       }
     }
 
-    // 6. Confirm successful submission
+    // 7. Confirm successful submission
     console.log('FleetNova enquiry accepted by Resend:', {
       emailId: data?.id,
     })
@@ -136,6 +152,7 @@ Sent from the FleetNova website.
       message: 'Thank you! Your enquiry has been received successfully.',
       errors: {},
     }
+
   } catch (err) {
     console.error('FleetNova email sending exception:', err)
 
