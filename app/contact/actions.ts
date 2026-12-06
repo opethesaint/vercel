@@ -3,7 +3,7 @@
 
 import { Resend } from 'resend'
 import { headers } from 'next/headers'
-import { ratelimit } from '@/lib/rate-limit'
+import { getRateLimit } from '@/lib/rate-limit'
 
 export type EnquiryState = {
   status: 'idle' | 'success' | 'error'
@@ -60,7 +60,7 @@ export async function submitEnquiry(
   // 3. Apply Redis rate limiting
   // Original rate-limit implementation preserved.
   try {
-    const { success, remaining } = await ratelimit.limit(ip)
+    const { success, remaining } = await getRateLimit().limit(ip)
 
     console.log('FleetNova rate limit:', {
       remaining,

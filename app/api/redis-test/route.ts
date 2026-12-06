@@ -1,10 +1,17 @@
 
 import { NextResponse } from 'next/server'
-import { redis } from '@/lib/redis'
+import { getRedis } from '@/lib/redis'
+
+export const dynamic = 'force-dynamic'
 
 export async function GET() {
   try {
-    await redis.set('fleetnova:test', 'Redis Connected Successfully')
+    const redis = getRedis()
+
+    await redis.set(
+      'fleetnova:test',
+      'Redis Connected Successfully'
+    )
 
     const result = await redis.get('fleetnova:test')
 
@@ -16,7 +23,10 @@ export async function GET() {
     console.error('Redis test failed:', error)
 
     return NextResponse.json(
-      { success: false, message: 'Redis connection failed' },
+      {
+        success: false,
+        message: 'Redis connection failed',
+      },
       { status: 500 }
     )
   }

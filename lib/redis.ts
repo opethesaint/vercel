@@ -1,4 +1,12 @@
 
 import { Redis } from '@upstash/redis'
 
-export const redis = Redis.fromEnv()
+let redis: Redis | null = null
+
+export function getRedis(): Redis {
+  if (!redis) {
+    redis = Redis.fromEnv()
+  }
+
+  return redis
+}
