@@ -4,6 +4,6 @@ export const COMPANY = {
   email: 'info@fleetnovatech.com',
   phone: '+234 802 416 5875',
   phoneHref: 'tel:+2348024165875',
-  location: 'Lagos, Nigeria',
+  location: '3, Unity Lane, Abule Odu, Egbeda Lagos, Nigeria',
   lastUpdated: 'August 2026',
 } as const
