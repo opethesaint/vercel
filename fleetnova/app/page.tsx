@@ -41,7 +41,7 @@ export default function HomePage() {
 
         <FeatureBand
           eyebrow="End to End"
-          heading="From first mile to last mile."
+          heading="From first mile to The final stretch is where reliability is won or lost.."
           body="Motorcycles, keke, vans, mini trucks and commercial vehicles — orchestrated as a single system. FLEETNOVA connects every link in the chain so goods move seamlessly from origin to destination."
           image="/images/logistics-fleet.png"
           alt="A coordinated logistics fleet of motorcycles, keke, vans and trucks in an organized Lagos depot"
