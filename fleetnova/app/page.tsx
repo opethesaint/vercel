@@ -21,10 +21,10 @@ export default function HomePage() {
         <LagosMobility />
 
         <FeatureBand
-          eyebrow="Last-Mile Logistics"
-          heading="Last-mile logistics, reimagined."
+          eyebrow="Lagos Logistics"
+          heading="Lagos logistics, reimagined."
           body="The final stretch is where reliability is won or lost. Our dispatch network pairs professional riders with real-time technology to deliver speed, precision and accountability on every drop."
-          image="/images/last-mile-rider.png"
+          image="/images/lagos-dispatch.png"
           alt="Professional Nigerian dispatch rider holding a delivery box beside a modern motorcycle on a Lagos street"
           tags={['Speed', 'Technology', 'Reliability', 'Professionalism']}
           reverse
