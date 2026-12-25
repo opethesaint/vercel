@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     'mobility technology',
     'logistics Nigeria',
     'Lagos logistics',
-    'last-mile delivery',
+    'The final stretch is where reliability is won or lost',
     'transportation technology',
   ],
   openGraph: {
