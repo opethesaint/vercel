@@ -25,7 +25,7 @@ export default function HomePage() {
           heading="Lagos logistics, reimagined."
           body="The final stretch is where reliability is won or lost. Our dispatch network pairs professional riders with real-time technology to deliver speed, precision and accountability on every drop."
           image="/images/lagos-dispatch.png"
-          alt="Professional Nigerian dispatch rider holding a delivery box beside a modern motorcycle on a Lagos street"
+          alt="Access the assets you need without the burden of full ownership. Flexible asset leasing solutions designed to support your business growth and operational efficiency."
           tags={['Speed', 'Technology', 'Reliability', 'Professionalism']}
           reverse
         />
