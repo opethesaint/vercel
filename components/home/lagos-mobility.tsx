@@ -3,7 +3,7 @@ import Image from 'next/image'
 import { Reveal } from '@/components/reveal'
 
 const NETWORK = [
-  'Dispatch motorcycles',
+  'Asset Leasing',
   'Keke & tricycles',
   'Delivery vans',
   'Mini trucks',
