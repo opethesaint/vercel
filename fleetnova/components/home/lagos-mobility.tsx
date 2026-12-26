@@ -22,9 +22,7 @@ export function LagosMobility() {
             Built around how Lagos moves.
           </h2>
           <p className="mt-6 max-w-lg text-lg leading-relaxed text-primary-foreground/75">
-            From dispatch riders and keke to vans and commercial vehicles,
-            FLEETNOVA connects technology with the realities of modern mobility
-            and logistics.
+            From tricycles and vans to trucks and commercial vehicles, FLEETNOVA combines technology with flexible asset leasing solutions to support the evolving needs of modern businesses.
           </p>
 
           <ul className="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-sm border border-primary-foreground/10 bg-primary-foreground/10 sm:grid-cols-2">
