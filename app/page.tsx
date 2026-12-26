@@ -23,7 +23,7 @@ export default function HomePage() {
         <FeatureBand
           eyebrow="The final stretch is where reliability is won or lost."
           heading="Lagos logistics, reimagined."
-          body="The final stretch is where reliability is won or lost. Our dispatch network pairs professional riders with real-time technology to deliver speed, precision and accountability on every drop."
+          body="The final stretch is where reliability is won or lost. Our asset leasing solutions provide businesses and entrepreneurs with access to essential equipment and vehicles through flexible, cost-effective arrangements. Grow your operations with reliable assets without the upfront cost of ownership."
           image="/images/lagos-dispatch.png"
           alt="Access the assets you need without the burden of full ownership. Flexible asset leasing solutions designed to support your business growth and operational efficiency."
           tags={['Speed', 'Technology', 'Reliability', 'Professionalism']}

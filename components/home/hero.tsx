@@ -7,7 +7,7 @@ export function Hero() {
     <section className="relative isolate flex min-h-[100svh] flex-col justify-end overflow-hidden bg-primary">
       <Image
         src="/images/hero-dispatch-rider.png"
-        alt="Professional dispatch rider on a delivery motorcycle navigating a busy Lagos street at golden hour"
+        alt="Empowering businesses with access to reliable vehicles and essential equipment through flexible leasing solutions. Get the assets you need to operate efficiently, expand your business, and grow with confidence."
         fill
         priority
         sizes="100vw"
